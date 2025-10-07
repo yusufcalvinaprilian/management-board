@@ -1,0 +1,484 @@
+/* Ionic CSS Variables */
+:root {
+	--ion-color-primary: #3b82f6;
+	--ion-color-primary-rgb: 59, 130, 246;
+	--ion-color-primary-contrast: #ffffff;
+	--ion-color-primary-contrast-rgb: 255, 255, 255;
+	--ion-color-primary-shade: #3472d8;
+	--ion-color-primary-tint: #4f8ff7;
+
+	--ion-color-secondary: #8b5cf6;
+	--ion-color-secondary-rgb: 139, 92, 246;
+	--ion-color-secondary-contrast: #ffffff;
+	--ion-color-secondary-contrast-rgb: 255, 255, 255;
+	--ion-color-secondary-shade: #7a51d8;
+	--ion-color-secondary-tint: #976cf7;
+
+	--ion-color-tertiary: #06b6d4;
+	--ion-color-tertiary-rgb: 6, 182, 212;
+	--ion-color-tertiary-contrast: #ffffff;
+	--ion-color-tertiary-contrast-rgb: 255, 255, 255;
+	--ion-color-tertiary-shade: #05a0ba;
+	--ion-color-tertiary-tint: #1fc5d8;
+
+	--ion-color-success: #10b981;
+	--ion-color-success-rgb: 16, 185, 129;
+	--ion-color-success-contrast: #ffffff;
+	--ion-color-success-contrast-rgb: 255, 255, 255;
+	--ion-color-success-shade: #0ea472;
+	--ion-color-success-tint: #28c091;
+
+	--ion-color-warning: #f59e0b;
+	--ion-color-warning-rgb: 245, 158, 11;
+	--ion-color-warning-contrast: #ffffff;
+	--ion-color-warning-contrast-rgb: 255, 255, 255;
+	--ion-color-warning-shade: #d88b0a;
+	--ion-color-warning-tint: #f6a824;
+
+	--ion-color-danger: #ef4444;
+	--ion-color-danger-rgb: 239, 68, 68;
+	--ion-color-danger-contrast: #ffffff;
+	--ion-color-danger-contrast-rgb: 255, 255, 255;
+	--ion-color-danger-shade: #d23c3c;
+	--ion-color-danger-tint: #f15757;
+
+	--ion-color-medium: #6b7280;
+	--ion-color-medium-rgb: 107, 114, 128;
+	--ion-color-medium-contrast: #ffffff;
+	--ion-color-medium-contrast-rgb: 255, 255, 255;
+	--ion-color-medium-shade: #5e646e;
+	--ion-color-medium-tint: #7a7f8c;
+
+	--ion-color-light: #f8fafc;
+	--ion-color-light-rgb: 248, 250, 252;
+	--ion-color-light-contrast: #1f2937;
+	--ion-color-light-contrast-rgb: 31, 41, 55;
+	--ion-color-light-shade: #dadce0;
+	--ion-color-light-tint: #f9fbfd;
+
+	--ion-color-dark: #1f2937;
+	--ion-color-dark-rgb: 31, 41, 55;
+	--ion-color-dark-contrast: #ffffff;
+	--ion-color-dark-contrast-rgb: 255, 255, 255;
+	--ion-color-dark-shade: #1b2430;
+	--ion-color-dark-tint: #353e4b;
+}
+
+/* Modern Professional Styles */
+
+/* Header Styles */
+.project-header {
+	--background: #ffffff;
+	--color: #1f2937;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.header-content {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 0 16px;
+	gap: 16px;
+}
+
+.project-info {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.project-icon {
+	color: #6b7280;
+	font-size: 18px;
+}
+
+.project-title {
+	font-size: 18px;
+	font-weight: 600;
+	color: #1f2937;
+	margin: 0;
+}
+
+.dropdown-icon {
+	color: #6b7280;
+	font-size: 16px;
+}
+
+.team-members {
+	display: flex;
+	align-items: center;
+	gap: -8px;
+}
+
+.member-avatar {
+	width: 32px;
+	height: 32px;
+	border: 2px solid #ffffff;
+	margin-left: -8px;
+	z-index: 1;
+	position: relative;
+}
+
+.member-avatar:first-child {
+	margin-left: 0;
+}
+
+.more-members {
+	margin-left: 8px;
+	font-size: 12px;
+	height: 24px;
+}
+
+.invite-button {
+	--border-radius: 8px;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.header-controls {
+	display: flex;
+	gap: 8px;
+}
+
+.control-button {
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.search-section {
+	flex: 1;
+	max-width: 300px;
+}
+
+.header-search {
+	--background: #f8fafc;
+	--border-radius: 8px;
+	--box-shadow: none;
+	--padding-start: 12px;
+	--padding-end: 12px;
+}
+
+/* Kanban Board Styles */
+.modern-kanban-board {
+	background: #f8fafc;
+	min-height: calc(100vh - 80px);
+	padding: 24px;
+}
+
+.kanban-container {
+	display: flex;
+	gap: 24px;
+	overflow-x: auto;
+	padding-bottom: 20px;
+}
+
+.kanban-column {
+	min-width: 320px;
+	background: #ffffff;
+	border-radius: 12px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+	border: 1px solid #e5e7eb;
+}
+
+.column-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 16px 20px;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.column-title-section {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.column-title {
+	font-size: 16px;
+	font-weight: 600;
+	color: #1f2937;
+	margin: 0;
+}
+
+.task-count {
+	color: #6b7280;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.column-actions {
+	display: flex;
+	gap: 4px;
+}
+
+.add-task-btn,
+.column-menu-btn {
+	--color: #6b7280;
+	--padding-start: 8px;
+	--padding-end: 8px;
+}
+
+.column-separator {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 40px;
+	color: #d1d5db;
+}
+
+.separator-icon {
+	font-size: 20px;
+}
+
+.task-list-container {
+	padding: 16px;
+	min-height: 400px;
+}
+
+.task-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-height: 200px;
+	transition: background-color 0.2s ease;
+}
+
+.task-list.dragging-over {
+	background-color: #f0f9ff;
+	border-radius: 8px;
+	border: 2px dashed #3b82f6;
+}
+
+.task-item {
+	transition: transform 0.2s ease;
+}
+
+.task-item.dragging {
+	transform: rotate(2deg);
+	box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+	z-index: 1000;
+}
+
+/* Modern Task Card Styles */
+.modern-task-card {
+	border-radius: 12px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+	border: 1px solid #e5e7eb;
+	overflow: hidden;
+	transition: all 0.2s ease;
+	cursor: grab;
+}
+
+.modern-task-card:hover {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	transform: translateY(-2px);
+}
+
+.modern-task-card:active {
+	cursor: grabbing;
+}
+
+.task-image-container {
+	width: 100%;
+	height: 120px;
+	overflow: hidden;
+	position: relative;
+}
+
+.task-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.task-header {
+	padding: 16px;
+	background: #ffffff;
+}
+
+.task-type-badge {
+	margin-bottom: 8px;
+}
+
+.type-chip {
+	font-size: 12px;
+	font-weight: 500;
+	height: 24px;
+}
+
+.task-title {
+	font-size: 16px;
+	font-weight: 600;
+	color: #1f2937;
+	margin: 8px 0;
+	line-height: 1.4;
+}
+
+.task-progress {
+	margin-top: 12px;
+}
+
+.progress-bar {
+	--background: #e5e7eb;
+	--progress-background: #3b82f6;
+	height: 6px;
+	border-radius: 3px;
+}
+
+.task-content {
+	padding: 0 16px 16px;
+	background: #ffffff;
+}
+
+.task-details {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.detail-item {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	color: #6b7280;
+	font-size: 12px;
+}
+
+.detail-icon {
+	font-size: 14px;
+}
+
+.detail-text {
+	font-weight: 500;
+}
+
+.task-assignees {
+	display: flex;
+	align-items: center;
+	gap: -4px;
+	margin-bottom: 12px;
+}
+
+.assignee-avatar {
+	width: 24px;
+	height: 24px;
+	border: 2px solid #ffffff;
+	margin-left: -4px;
+	z-index: 1;
+	position: relative;
+}
+
+.assignee-avatar:first-child {
+	margin-left: 0;
+}
+
+.task-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 4px;
+}
+
+.empty-column {
+	text-align: center;
+	padding: 40px 20px;
+	color: #9ca3af;
+	font-style: italic;
+	background: #f9fafb;
+	border-radius: 8px;
+	border: 2px dashed #d1d5db;
+}
+
+/* Floating Action Button */
+.add-task-fab {
+	--background: #3b82f6;
+	--background-activated: #2563eb;
+	--color: #ffffff;
+	--box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* Main Content */
+.main-content {
+	--background: #f8fafc;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+	.kanban-container {
+		gap: 16px;
+	}
+
+	.kanban-column {
+		min-width: 280px;
+	}
+}
+
+@media (max-width: 768px) {
+	.modern-kanban-board {
+		padding: 16px;
+	}
+
+	.kanban-container {
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.kanban-column {
+		min-width: 100%;
+	}
+
+	.header-content {
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.search-section {
+		max-width: 100%;
+		order: 3;
+		flex-basis: 100%;
+	}
+
+	.header-controls {
+		order: 2;
+	}
+}
+
+@media (max-width: 480px) {
+	.modern-kanban-board {
+		padding: 8px;
+	}
+
+	.header-content {
+		padding: 0 8px;
+	}
+
+	.project-title {
+		font-size: 16px;
+	}
+
+	.team-members {
+		display: none;
+	}
+}
+
+/* Drag and Drop Animations */
+@keyframes dragStart {
+	from {
+		transform: scale(1);
+	}
+	to {
+		transform: scale(1.02);
+	}
+}
+
+.task-item.dragging {
+	animation: dragStart 0.2s ease;
+}
+
+/* Smooth transitions */
+* {
+	transition: all 0.2s ease;
+}
