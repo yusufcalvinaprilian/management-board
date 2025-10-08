@@ -1,5 +1,8 @@
 import React from "react";
-import { DragDropContext, Droppable, Draggable, DropResult } from "react-beautiful-dnd";
+import { DndContext, DragEndEvent, DragStartEvent, DragOverlay, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
+import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import { IonIcon, IonButton } from "@ionic/react";
 import { addOutline, ellipsisVerticalOutline, flashOutline } from "ionicons/icons";
 import { Task, TaskStatus } from "../types";
@@ -8,43 +11,70 @@ import TaskCRUDForm from "./TaskCRUDForm";
 import AddNewList from "./AddNewList";
 import { useTaskStore } from "../store/taskStore";
 
+// Sortable Task Item Component
+const SortableTaskItem: React.FC<{ task: Task; onEdit: (task: Task) => void; onDelete: (taskId: string) => void }> = ({ task, onEdit, onDelete }) => {
+	const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: task.id });
+
+	const style = {
+		transform: CSS.Transform.toString(transform),
+		transition,
+		opacity: isDragging ? 0.5 : 1,
+	};
+
+	return (
+		<div ref={setNodeRef} style={style} {...attributes} {...listeners} className={`task-item ${isDragging ? "dragging" : ""}`}>
+			<TaskCard task={task} onEdit={onEdit} onDelete={onDelete} />
+		</div>
+	);
+};
+
 const TaskBoard: React.FC = () => {
 	const { columns, addTask, updateTask, deleteTask, moveTask, reorderTask, getFilteredTasks } = useTaskStore();
 
 	const [isFormOpen, setIsFormOpen] = React.useState(false);
 	const [editingTask, setEditingTask] = React.useState<Task | undefined>();
 	const [selectedColumn, setSelectedColumn] = React.useState<string | null>(null);
+	const [activeId, setActiveId] = React.useState<string | null>(null);
 
-	const handleDragEnd = (result: DropResult) => {
-		const { destination, source, draggableId } = result;
+	const sensors = useSensors(
+		useSensor(PointerSensor),
+		useSensor(KeyboardSensor, {
+			coordinateGetter: sortableKeyboardCoordinates,
+		})
+	);
 
-		// Jika tidak ada destination, tidak melakukan apa-apa
-		if (!destination) {
-			return;
+	const handleDragStart = (event: DragStartEvent) => {
+		setActiveId(event.active.id as string);
+	};
+
+	const handleDragEnd = (event: DragEndEvent) => {
+		const { active, over } = event;
+		setActiveId(null);
+
+		if (!over) return;
+
+		const activeId = active.id as string;
+		const overId = over.id as string;
+
+		// Find source and destination columns
+		const sourceColumn = columns.find(col => col.id === active.data.current?.status);
+		const destinationColumn = columns.find(col => col.id === over.data.current?.status || overId);
+
+		if (!sourceColumn || !destinationColumn) return;
+
+		// If moving within the same column (reordering)
+		if (sourceColumn.id === destinationColumn.id) {
+			const tasks = getColumnTasks(sourceColumn.id);
+			const oldIndex = tasks.findIndex(task => task.id === activeId);
+			const newIndex = tasks.findIndex(task => task.id === overId);
+			
+			if (oldIndex !== newIndex) {
+				reorderTask(activeId, oldIndex, newIndex, sourceColumn.id);
+			}
+		} else {
+			// Moving between columns
+			moveTask(activeId, destinationColumn.id as TaskStatus);
 		}
-
-		// Jika task dipindahkan ke posisi yang sama, tidak melakukan apa-apa
-		if (destination.droppableId === source.droppableId && destination.index === source.index) {
-			return;
-		}
-
-		// Dapatkan task yang sedang di-drag
-		const sourceColumn = columns.find((col) => col.id === source.droppableId);
-		const destinationColumn = columns.find((col) => col.id === destination.droppableId);
-
-		if (!sourceColumn || !destinationColumn) {
-			return;
-		}
-
-		// Jika dipindahkan dalam kolom yang sama (reordering)
-		if (source.droppableId === destination.droppableId) {
-			reorderTask(draggableId, source.index, destination.index, source.droppableId);
-			return;
-		}
-
-		// Jika dipindahkan antar kolom
-		const newStatus = destination.droppableId as TaskStatus;
-		moveTask(draggableId, newStatus);
 	};
 
 	const handleCreateTask = (columnId?: string) => {
@@ -88,7 +118,12 @@ const TaskBoard: React.FC = () => {
 
 	return (
 		<div className="modern-kanban-board">
-			<DragDropContext onDragEnd={handleDragEnd}>
+			<DndContext
+				sensors={sensors}
+				collisionDetection={closestCenter}
+				onDragStart={handleDragStart}
+				onDragEnd={handleDragEnd}
+			>
 				<div className="kanban-container">
 					{columns.map((column, columnIndex) => {
 						const columnTasks = getColumnTasks(column.id);
@@ -120,28 +155,24 @@ const TaskBoard: React.FC = () => {
 
 								{/* Task List */}
 								<div className="task-list-container">
-									<Droppable droppableId={column.id}>
-										{(provided, snapshot) => (
-											<div ref={provided.innerRef} {...provided.droppableProps} className={`task-list ${snapshot.isDraggingOver ? "dragging-over" : ""}`}>
-												{columnTasks.map((task, index) => (
-													<Draggable key={task.id} draggableId={task.id} index={index}>
-														{(provided, snapshot) => (
-															<div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps} className={`task-item ${snapshot.isDragging ? "dragging" : ""}`}>
-																<TaskCard task={task} onEdit={handleEditTask} onDelete={handleDeleteTask} />
-															</div>
-														)}
-													</Draggable>
-												))}
-												{provided.placeholder}
+									<SortableContext items={columnTasks.map(task => task.id)} strategy={verticalListSortingStrategy}>
+										<div className="task-list">
+											{columnTasks.map((task) => (
+												<SortableTaskItem
+													key={task.id}
+													task={task}
+													onEdit={handleEditTask}
+													onDelete={handleDeleteTask}
+												/>
+											))}
 
-												{columnTasks.length === 0 && (
-													<div className="empty-column">
-														<p>No tasks in this column</p>
-													</div>
-												)}
-											</div>
-										)}
-									</Droppable>
+											{columnTasks.length === 0 && (
+												<div className="empty-column">
+													<p>No tasks in this column</p>
+												</div>
+											)}
+										</div>
+									</SortableContext>
 								</div>
 							</div>
 						);
@@ -152,7 +183,19 @@ const TaskBoard: React.FC = () => {
 						<AddNewList />
 					</div>
 				</div>
-			</DragDropContext>
+
+				<DragOverlay>
+					{activeId ? (
+						<div className="task-item dragging">
+							<TaskCard 
+								task={columns.flatMap(col => getColumnTasks(col.id)).find(task => task.id === activeId)!} 
+								onEdit={handleEditTask} 
+								onDelete={handleDeleteTask} 
+							/>
+						</div>
+					) : null}
+				</DragOverlay>
+			</DndContext>
 
 			{/* Task CRUD Form Modal */}
 			<TaskCRUDForm
