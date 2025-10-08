@@ -13,12 +13,12 @@ import { useTaskStore } from "../store/taskStore";
 
 // Sortable Task Item Component
 const SortableTaskItem: React.FC<{ task: Task; onEdit: (task: Task) => void; onDelete: (taskId: string) => void }> = ({ task, onEdit, onDelete }) => {
-	const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ 
+	const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
 		id: task.id,
 		data: {
-			type: 'task',
+			type: "task",
 			task,
-		}
+		},
 	});
 
 	const style = {
@@ -63,19 +63,19 @@ const TaskBoard: React.FC = () => {
 		const overId = over.id as string;
 
 		// Get the task being dragged
-		const activeTask = columns.flatMap(col => getColumnTasks(col.id)).find(task => task.id === activeId);
+		const activeTask = columns.flatMap((col) => getColumnTasks(col.id)).find((task) => task.id === activeId);
 		if (!activeTask) return;
 
 		// Find source column
-		const sourceColumn = columns.find(col => col.id === activeTask.status);
+		const sourceColumn = columns.find((col) => col.id === activeTask.status);
 		if (!sourceColumn) return;
 
 		// Check if dropping on another task
-		const overTask = columns.flatMap(col => getColumnTasks(col.id)).find(task => task.id === overId);
-		
+		const overTask = columns.flatMap((col) => getColumnTasks(col.id)).find((task) => task.id === overId);
+
 		if (overTask) {
 			// Dropping on another task
-			const destinationColumn = columns.find(col => col.id === overTask.status);
+			const destinationColumn = columns.find((col) => col.id === overTask.status);
 			if (!destinationColumn) return;
 
 			// If moving within the same column (reordering)
@@ -93,7 +93,7 @@ const TaskBoard: React.FC = () => {
 			}
 		} else {
 			// Dropping on empty space - try to find column by overId
-			const destinationColumn = columns.find(col => col.id === overId);
+			const destinationColumn = columns.find((col) => col.id === overId);
 			if (destinationColumn && sourceColumn.id !== destinationColumn.id) {
 				moveTask(activeId, destinationColumn.id as TaskStatus);
 			}
