@@ -38,11 +38,16 @@ export const useTaskStore = create<TaskStore>()(
 			filters: {},
 
 			addTask: (taskData) => {
+				// Dapatkan order terakhir untuk kolom yang sama
+				const existingTasksInColumn = get().tasks.filter((task) => task.status === taskData.status);
+				const maxOrder = existingTasksInColumn.reduce((max, task) => Math.max(max, task.order || 0), -1);
+
 				const newTask: Task = {
 					...taskData,
 					id: generateId(),
 					createdAt: new Date().toISOString(),
 					updatedAt: new Date().toISOString(),
+					order: maxOrder + 1,
 				};
 
 				set((state) => {
@@ -77,6 +82,32 @@ export const useTaskStore = create<TaskStore>()(
 			moveTask: (taskId, newStatus) => {
 				set((state) => {
 					const updatedTasks = state.tasks.map((task) => (task.id === taskId ? { ...task, status: newStatus, updatedAt: new Date().toISOString() } : task));
+					return {
+						tasks: updatedTasks,
+						columns: getInitialColumns(updatedTasks),
+					};
+				});
+			},
+
+			reorderTask: (taskId: string, sourceIndex: number, destinationIndex: number, columnId: string) => {
+				set((state) => {
+					// Dapatkan semua tasks dalam kolom yang sama
+					const columnTasks = state.tasks.filter((task) => task.status === columnId);
+
+					// Reorder tasks dalam array
+					const reorderedTasks = Array.from(columnTasks);
+					const [removed] = reorderedTasks.splice(sourceIndex, 1);
+					reorderedTasks.splice(destinationIndex, 0, removed);
+
+					// Update tasks dengan urutan baru
+					const updatedTasks = state.tasks.map((task) => {
+						if (task.status === columnId) {
+							const newIndex = reorderedTasks.findIndex((t) => t.id === task.id);
+							return { ...task, order: newIndex, updatedAt: new Date().toISOString() };
+						}
+						return task;
+					});
+
 					return {
 						tasks: updatedTasks,
 						columns: getInitialColumns(updatedTasks),
@@ -121,6 +152,32 @@ export const useTaskStore = create<TaskStore>()(
 			getTasksByStatus: (status) => {
 				const { tasks } = get();
 				return tasks.filter((task) => task.status === status);
+			},
+
+			setTasks: (newTasks) => {
+				set(() => ({
+					tasks: newTasks,
+					columns: getInitialColumns(newTasks),
+				}));
+			},
+
+			setColumns: (newColumns) => {
+				set(() => ({
+					columns: newColumns,
+				}));
+			},
+
+			addColumn: (columnData) => {
+				const newColumnId = generateId();
+				const newColumn: TaskColumn = {
+					...columnData,
+					id: newColumnId,
+					tasks: [],
+				};
+
+				set((state) => ({
+					columns: [...state.columns, newColumn],
+				}));
 			},
 		}),
 		{

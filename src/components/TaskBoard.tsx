@@ -1,33 +1,55 @@
 import React from "react";
 import { DragDropContext, Droppable, Draggable, DropResult } from "react-beautiful-dnd";
-import { IonIcon, IonFab, IonFabButton, IonButton } from "@ionic/react";
+import { IonIcon, IonButton } from "@ionic/react";
 import { addOutline, ellipsisVerticalOutline, flashOutline } from "ionicons/icons";
 import { Task, TaskStatus } from "../types";
 import TaskCard from "./TaskCard";
-import TaskForm from "./TaskForm";
+import TaskCRUDForm from "./TaskCRUDForm";
+import AddNewList from "./AddNewList";
 import { useTaskStore } from "../store/taskStore";
 
 const TaskBoard: React.FC = () => {
-	const { columns, addTask, updateTask, deleteTask, moveTask, getFilteredTasks } = useTaskStore();
+	const { columns, addTask, updateTask, deleteTask, moveTask, reorderTask, getFilteredTasks } = useTaskStore();
 
 	const [isFormOpen, setIsFormOpen] = React.useState(false);
 	const [editingTask, setEditingTask] = React.useState<Task | undefined>();
+	const [selectedColumn, setSelectedColumn] = React.useState<string | null>(null);
 
 	const handleDragEnd = (result: DropResult) => {
 		const { destination, source, draggableId } = result;
 
-		if (!destination) return;
+		// Jika tidak ada destination, tidak melakukan apa-apa
+		if (!destination) {
+			return;
+		}
 
+		// Jika task dipindahkan ke posisi yang sama, tidak melakukan apa-apa
 		if (destination.droppableId === source.droppableId && destination.index === source.index) {
 			return;
 		}
 
+		// Dapatkan task yang sedang di-drag
+		const sourceColumn = columns.find((col) => col.id === source.droppableId);
+		const destinationColumn = columns.find((col) => col.id === destination.droppableId);
+
+		if (!sourceColumn || !destinationColumn) {
+			return;
+		}
+
+		// Jika dipindahkan dalam kolom yang sama (reordering)
+		if (source.droppableId === destination.droppableId) {
+			reorderTask(draggableId, source.index, destination.index, source.droppableId);
+			return;
+		}
+
+		// Jika dipindahkan antar kolom
 		const newStatus = destination.droppableId as TaskStatus;
 		moveTask(draggableId, newStatus);
 	};
 
-	const handleCreateTask = () => {
+	const handleCreateTask = (columnId?: string) => {
 		setEditingTask(undefined);
+		setSelectedColumn(columnId || null);
 		setIsFormOpen(true);
 	};
 
@@ -40,10 +62,12 @@ const TaskBoard: React.FC = () => {
 		if (editingTask) {
 			updateTask(editingTask.id, taskData);
 		} else {
-			addTask(taskData);
+			const finalTaskData = selectedColumn ? { ...taskData, status: selectedColumn as TaskStatus } : taskData;
+			addTask(finalTaskData);
 		}
 		setIsFormOpen(false);
 		setEditingTask(undefined);
+		setSelectedColumn(null);
 	};
 
 	const handleDeleteTask = (taskId: string) => {
@@ -52,24 +76,14 @@ const TaskBoard: React.FC = () => {
 		}
 	};
 
-	const getColumnTasks = (status: TaskStatus) => {
+	const getColumnTasks = (columnId: string) => {
 		const filteredTasks = getFilteredTasks();
-		return filteredTasks.filter((task) => task.status === status);
+		return filteredTasks.filter((task) => task.status === columnId).sort((a, b) => (a.order || 0) - (b.order || 0));
 	};
 
-	const getColumnTitle = (status: TaskStatus): string => {
-		switch (status) {
-			case "todo":
-				return "To Do";
-			case "in-progress":
-				return "Doing";
-			case "review":
-				return "Review";
-			case "done":
-				return "Done";
-			default:
-				return status;
-		}
+	const getColumnTitle = (columnId: string): string => {
+		const column = columns.find((col) => col.id === columnId);
+		return column ? column.title : columnId;
 	};
 
 	return (
@@ -88,7 +102,7 @@ const TaskBoard: React.FC = () => {
 										<span className="task-count">({columnTasks.length})</span>
 									</div>
 									<div className="column-actions">
-										<IonButton fill="clear" size="small" className="add-task-btn">
+										<IonButton fill="clear" size="small" className="add-task-btn" onClick={() => handleCreateTask(column.id)}>
 											<IonIcon icon={addOutline} />
 										</IonButton>
 										<IonButton fill="clear" size="small" className="column-menu-btn">
@@ -132,22 +146,21 @@ const TaskBoard: React.FC = () => {
 							</div>
 						);
 					})}
+
+					{/* Add New List Button */}
+					<div className="add-new-list-container">
+						<AddNewList />
+					</div>
 				</div>
 			</DragDropContext>
 
-			{/* Floating Action Button */}
-			<IonFab vertical="bottom" horizontal="end" slot="fixed">
-				<IonFabButton onClick={handleCreateTask} className="add-task-fab">
-					<IonIcon icon={addOutline} />
-				</IonFabButton>
-			</IonFab>
-
-			{/* Task Form Modal */}
-			<TaskForm
+			{/* Task CRUD Form Modal */}
+			<TaskCRUDForm
 				isOpen={isFormOpen}
 				onClose={() => {
 					setIsFormOpen(false);
 					setEditingTask(undefined);
+					setSelectedColumn(null);
 				}}
 				onSubmit={handleSubmitTask}
 				task={editingTask}

@@ -72,6 +72,11 @@
 	--color: #1f2937;
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 	border-bottom: 1px solid #e5e7eb;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-header:hover {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .header-content {
@@ -79,8 +84,8 @@
 	align-items: center;
 	justify-content: space-between;
 	width: 100%;
-	padding: 0 16px;
-	gap: 16px;
+	padding: 0 24px;
+	gap: 24px;
 }
 
 .project-info {
@@ -91,32 +96,39 @@
 
 .project-icon {
 	color: #6b7280;
-	font-size: 18px;
+	font-size: 16px;
 }
 
 .project-title {
-	font-size: 18px;
+	font-size: 16px;
 	font-weight: 600;
 	color: #1f2937;
 	margin: 0;
 }
 
+.project-dropdown {
+	--padding-start: 4px;
+	--padding-end: 4px;
+	--color: #6b7280;
+}
+
 .dropdown-icon {
 	color: #6b7280;
-	font-size: 16px;
+	font-size: 14px;
 }
 
 .team-members {
 	display: flex;
 	align-items: center;
-	gap: -8px;
+	gap: -6px;
+	margin-left: 16px;
 }
 
 .member-avatar {
-	width: 32px;
-	height: 32px;
+	width: 28px;
+	height: 28px;
 	border: 2px solid #ffffff;
-	margin-left: -8px;
+	margin-left: -6px;
 	z-index: 1;
 	position: relative;
 }
@@ -127,59 +139,119 @@
 
 .more-members {
 	margin-left: 8px;
-	font-size: 12px;
-	height: 24px;
+	font-size: 11px;
+	height: 20px;
+	--background: #3b82f6;
+	--color: #ffffff;
 }
 
 .invite-button {
-	--border-radius: 8px;
-	font-size: 14px;
+	--border-radius: 6px;
+	--padding-start: 12px;
+	--padding-end: 12px;
+	--height: 32px;
+	font-size: 13px;
 	font-weight: 500;
+	margin-left: 16px;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: 0 1px 3px rgba(37, 99, 235, 0.2);
+}
+
+.invite-button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.invite-button:active {
+	transform: translateY(0);
+	transition: all 0.1s ease;
 }
 
 .header-controls {
 	display: flex;
-	gap: 8px;
+	gap: 16px;
+	margin-left: 24px;
 }
 
 .control-button {
-	font-size: 14px;
+	font-size: 13px;
 	font-weight: 500;
+	--padding-start: 8px;
+	--padding-end: 8px;
 }
 
 .search-section {
 	flex: 1;
-	max-width: 300px;
+	max-width: 280px;
+	margin-left: 24px;
 }
 
 .header-search {
 	--background: #f8fafc;
-	--border-radius: 8px;
+	--border-radius: 6px;
 	--box-shadow: none;
 	--padding-start: 12px;
 	--padding-end: 12px;
+	--height: 36px;
 }
 
-/* Kanban Board Styles */
+/* Kanban Board Styles - Trello/Jira Professional */
 .modern-kanban-board {
 	background: #f8fafc;
 	min-height: calc(100vh - 80px);
 	padding: 24px;
+	position: relative;
 }
 
 .kanban-container {
 	display: flex;
-	gap: 24px;
+	gap: 16px;
+	height: calc(100vh - 140px);
 	overflow-x: auto;
-	padding-bottom: 20px;
+	overflow-y: hidden;
+	padding: 0 0 20px 0;
+	scroll-behavior: smooth;
+	scrollbar-width: thin;
+	scrollbar-color: #cbd5e1 #f1f5f9;
+	width: 100%;
+}
+
+/* Custom scrollbar for webkit browsers */
+.kanban-container::-webkit-scrollbar {
+	height: 8px;
+}
+
+.kanban-container::-webkit-scrollbar-track {
+	background: #f1f5f9;
+	border-radius: 4px;
+}
+
+.kanban-container::-webkit-scrollbar-thumb {
+	background: #cbd5e1;
+	border-radius: 4px;
+}
+
+.kanban-container::-webkit-scrollbar-thumb:hover {
+	background: #94a3b8;
 }
 
 .kanban-column {
-	min-width: 320px;
+	flex: 0 0 300px;
 	background: #ffffff;
-	border-radius: 12px;
+	border-radius: 8px;
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 	border: 1px solid #e5e7eb;
+	display: flex;
+	flex-direction: column;
+	min-height: calc(100vh - 180px);
+	max-height: calc(100vh - 180px);
+	position: relative;
+	transition: all 0.2s ease;
+}
+
+.kanban-column:hover {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	transform: translateY(-2px);
 }
 
 .column-header {
@@ -219,6 +291,21 @@
 	--color: #6b7280;
 	--padding-start: 8px;
 	--padding-end: 8px;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.add-task-btn:hover,
+.column-menu-btn:hover {
+	--color: #2563eb;
+	transform: scale(1.1) translateY(-1px);
+	box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.add-task-btn:active,
+.column-menu-btn:active {
+	transform: scale(0.95);
+	transition: all 0.1s ease;
 }
 
 .column-separator {
@@ -234,8 +321,30 @@
 }
 
 .task-list-container {
+	flex: 1;
 	padding: 16px;
-	min-height: 400px;
+	overflow-y: auto;
+	overflow-x: hidden;
+	scrollbar-width: thin;
+	scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Custom scrollbar for task list */
+.task-list-container::-webkit-scrollbar {
+	width: 6px;
+}
+
+.task-list-container::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.task-list-container::-webkit-scrollbar-thumb {
+	background: #cbd5e1;
+	border-radius: 3px;
+}
+
+.task-list-container::-webkit-scrollbar-thumb:hover {
+	background: #94a3b8;
 }
 
 .task-list {
@@ -244,6 +353,7 @@
 	gap: 12px;
 	min-height: 200px;
 	transition: background-color 0.2s ease;
+	padding-bottom: 16px;
 }
 
 .task-list.dragging-over {
@@ -266,19 +376,30 @@
 .modern-task-card {
 	border-radius: 12px;
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-	border: 1px solid #e5e7eb;
+	border: 1px solid #e2e8f0;
 	overflow: hidden;
-	transition: all 0.2s ease;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 	cursor: grab;
+	background: #ffffff;
 }
 
 .modern-task-card:hover {
-	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-	transform: translateY(-2px);
+	box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+	transform: translateY(-4px);
+	border-color: #d1d5db;
 }
 
 .modern-task-card:active {
 	cursor: grabbing;
+	transform: translateY(-2px);
+	transition: all 0.1s ease;
+}
+
+.modern-task-card.dragging {
+	opacity: 0.8;
+	transform: rotate(5deg);
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+	z-index: 1000;
 }
 
 .task-image-container {
@@ -307,6 +428,28 @@
 	font-size: 12px;
 	font-weight: 500;
 	height: 24px;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Warna badge sesuai gambar */
+.type-chip[color="primary"] {
+	--background: #e0f2fe;
+	--color: #2563eb;
+}
+
+.type-chip[color="danger"] {
+	--background: #fee2e2;
+	--color: #dc2626;
+}
+
+.type-chip[color="warning"] {
+	--background: #fffbeb;
+	--color: #d97706;
+}
+
+.type-chip:hover {
+	transform: scale(1.05);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .task-title {
@@ -323,9 +466,14 @@
 
 .progress-bar {
 	--background: #e5e7eb;
-	--progress-background: #3b82f6;
+	--progress-background: #10b981;
 	height: 6px;
 	border-radius: 3px;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-bar:hover {
+	transform: scaleY(1.2);
 }
 
 .task-content {
@@ -346,6 +494,15 @@
 	gap: 4px;
 	color: #6b7280;
 	font-size: 12px;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	padding: 4px 8px;
+	border-radius: 6px;
+}
+
+.detail-item:hover {
+	background: #f3f4f6;
+	color: #374151;
+	transform: translateX(2px);
 }
 
 .detail-icon {
@@ -382,6 +539,22 @@
 	gap: 4px;
 }
 
+.task-actions ion-button {
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	--color: #6b7280;
+}
+
+.task-actions ion-button:hover {
+	--color: #2563eb;
+	transform: scale(1.1) translateY(-1px);
+	box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.task-actions ion-button:active {
+	transform: scale(0.95);
+	transition: all 0.1s ease;
+}
+
 .empty-column {
 	text-align: center;
 	padding: 40px 20px;
@@ -390,9 +563,130 @@
 	background: #f9fafb;
 	border-radius: 8px;
 	border: 2px dashed #d1d5db;
+	flex-shrink: 0;
+}
+
+/* Kanban board enhancements */
+.kanban-container::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.05) 50%, transparent 100%);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.kanban-container:hover::before {
+	opacity: 1;
+}
+
+/* Column drag indicators */
+.kanban-column.drag-over {
+	border: 2px dashed #3b82f6;
+	background: #f0f9ff;
+}
+
+.kanban-column.drag-over .column-header {
+	background: #dbeafe;
+}
+
+/* Task card enhancements */
+.task-item {
+	transition: all 0.2s ease;
+}
+
+.task-item:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.task-item.dragging {
+	transform: rotate(5deg);
+	box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+	z-index: 1000;
 }
 
 /* Floating Action Button */
+/* Add New List Component */
+.add-new-list-container {
+	flex-shrink: 0;
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-start;
+	min-width: 300px;
+	height: calc(100vh - 180px);
+	padding: 20px;
+}
+
+.add-new-list-btn {
+	--background: #f5f5f5;
+	--background-hover: #e5e5e5;
+	--color: #333333;
+	--border-color: #d1d5db;
+	--border-width: 1px;
+	--border-style: solid;
+	--border-radius: 8px;
+	--padding-start: 16px;
+	--padding-end: 16px;
+	--padding-top: 12px;
+	--padding-bottom: 12px;
+	width: auto;
+	height: auto;
+	min-height: 40px;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	transition: all 0.2s ease;
+	font-size: 14px;
+	font-weight: 500;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.add-new-list-btn:hover {
+	--background: #e5e5e5;
+	--color: #1f2937;
+	--border-color: #9ca3af;
+	transform: translateY(-1px);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.add-new-list-popover {
+	--width: 400px;
+	--max-width: 90vw;
+	--min-width: 320px;
+}
+
+.add-new-list-content {
+	padding: 20px;
+}
+
+.add-new-list-header {
+	margin-bottom: 20px;
+	text-align: center;
+}
+
+.add-new-list-header h3 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: #1f2937;
+}
+
+.add-new-list-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid #e5e7eb;
+}
+
 .add-task-fab {
 	--background: #3b82f6;
 	--background-activated: #2563eb;
@@ -402,17 +696,163 @@
 
 /* Main Content */
 .main-content {
-	--background: #f8fafc;
+	--background: #f8f9fa;
+}
+
+/* Animasi untuk task cards baru */
+@keyframes slideInUp {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes scaleIn {
+	from {
+		opacity: 0;
+		transform: scale(0.9);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+/* Animasi untuk task cards baru */
+.task-item {
+	animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animasi untuk kolom baru */
+.kanban-column {
+	animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Animasi untuk modal/popover */
+.task-crud-modal {
+	animation: scaleIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animasi untuk avatar hover */
+.assignee-avatar {
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.assignee-avatar:hover {
+	transform: scale(1.1);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Animasi untuk drag and drop */
+.task-list.dragging-over {
+	background: #f0f9ff;
+	border: 2px dashed #3b82f6;
+	border-radius: 8px;
+	animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.7;
+	}
+}
+
+/* Animasi untuk kolom saat drag */
+.kanban-column.drag-over {
+	background: #f8fafc;
+	border: 2px dashed #d1d5db;
+	border-radius: 12px;
+	transform: scale(1.02);
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animasi untuk empty column */
+.empty-column {
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.empty-column:hover {
+	background: #f9fafb;
+	border-radius: 8px;
+	transform: scale(1.02);
+}
+
+/* Desktop - 4 columns fit perfectly */
+@media (min-width: 1200px) {
+	.kanban-container {
+		overflow-x: hidden;
+	}
+
+	.kanban-column {
+		flex: 1;
+		min-width: 0;
+		max-width: calc(25% - 12px);
+	}
+}
+
+/* Large Desktop - 4 columns with more space */
+@media (min-width: 1400px) {
+	.kanban-container {
+		overflow-x: hidden;
+		gap: 20px;
+	}
+
+	.kanban-column {
+		flex: 1;
+		min-width: 0;
+		max-width: calc(25% - 15px);
+	}
 }
 
 /* Responsive Design */
 @media (max-width: 1024px) {
 	.kanban-container {
 		gap: 16px;
+		height: calc(100vh - 120px);
 	}
 
 	.kanban-column {
 		min-width: 280px;
+		flex: 0 0 280px;
+	}
+}
+
+@media (max-width: 1199px) {
+	.kanban-container {
+		overflow-x: auto;
+	}
+
+	.kanban-column {
+		flex: 0 0 300px;
+		min-width: 300px;
+	}
+}
+
+@media (max-width: 900px) {
+	.kanban-column {
+		min-width: 260px;
+		flex: 0 0 260px;
+	}
+
+	.kanban-container {
+		height: calc(100vh - 100px);
 	}
 }
 
@@ -424,31 +864,86 @@
 	.kanban-container {
 		flex-direction: column;
 		gap: 16px;
+		height: auto;
+		overflow-x: visible;
+		overflow-y: visible;
 	}
 
 	.kanban-column {
 		min-width: 100%;
+		flex: 1;
+		max-height: none;
+		min-height: auto;
+	}
+
+	.task-list-container {
+		overflow-y: visible;
+		max-height: none;
 	}
 
 	.header-content {
 		flex-wrap: wrap;
 		gap: 12px;
+		padding: 0 16px;
 	}
 
 	.search-section {
 		max-width: 100%;
 		order: 3;
 		flex-basis: 100%;
+		margin-left: 0;
 	}
 
 	.header-controls {
 		order: 2;
+		margin-left: 0;
+		gap: 8px;
+	}
+
+	.team-members {
+		margin-left: 8px;
+	}
+
+	.invite-button {
+		margin-left: 8px;
 	}
 }
 
 @media (max-width: 480px) {
 	.modern-kanban-board {
 		padding: 8px;
+	}
+
+	.kanban-container {
+		gap: 12px;
+		height: auto;
+		overflow-x: visible;
+		overflow-y: visible;
+	}
+
+	.kanban-column {
+		min-width: 100%;
+		flex: 1;
+		max-height: none;
+		min-height: auto;
+	}
+
+	.task-list-container {
+		overflow-y: visible;
+		max-height: none;
+		padding: 12px;
+	}
+
+	.column-header {
+		padding: 12px 16px;
+	}
+
+	.column-title {
+		font-size: 14px;
+	}
+
+	.task-count {
+		font-size: 12px;
 	}
 
 	.header-content {
@@ -461,6 +956,20 @@
 
 	.team-members {
 		display: none;
+	}
+
+	.add-new-list-container {
+		min-width: 100%;
+		height: auto;
+		min-height: 120px;
+	}
+
+	.add-new-list-btn {
+		min-height: 120px;
+		--padding-start: 16px;
+		--padding-end: 16px;
+		--padding-top: 12px;
+		--padding-bottom: 12px;
 	}
 }
 
@@ -476,6 +985,810 @@
 
 .task-item.dragging {
 	animation: dragStart 0.2s ease;
+}
+
+/* Task CRUD Form Styles */
+.task-crud-modal {
+	--width: 90%;
+	--max-width: 1200px;
+	--height: 90%;
+	--border-radius: 12px;
+}
+
+.task-crud-content {
+	--background: #ffffff;
+}
+
+.task-crud-grid {
+	padding: 24px;
+	height: 100%;
+}
+
+.left-column,
+.right-column {
+	padding: 0 12px;
+}
+
+/* Mark Complete Section */
+.mark-complete-section {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 20px;
+	padding: 12px;
+	background: #f8fafc;
+	border-radius: 8px;
+}
+
+/* Cover Image Section */
+.cover-image-section {
+	margin-bottom: 24px;
+}
+
+.cover-image-placeholder {
+	width: 100%;
+	height: 200px;
+	border: 2px dashed #d1d5db;
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	background: #f9fafb;
+}
+
+.cover-image-placeholder:hover {
+	border-color: #3b82f6;
+	background: #f0f9ff;
+}
+
+.cover-image-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	color: #6b7280;
+}
+
+.cover-image-empty ion-icon {
+	font-size: 32px;
+}
+
+.cover-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 6px;
+}
+
+/* Task Title Section */
+.task-title-section {
+	position: relative;
+	margin-bottom: 24px;
+}
+
+.task-title-input {
+	font-size: 24px;
+	font-weight: 600;
+	--padding-start: 0;
+	--padding-end: 40px;
+}
+
+.edit-icon {
+	position: absolute;
+	right: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: #6b7280;
+	font-size: 18px;
+}
+
+/* Section Labels */
+.section-label {
+	font-weight: 600;
+	color: #1f2937;
+	margin-bottom: 8px;
+	display: block;
+}
+
+/* Assignee Section */
+.assignee-section {
+	margin-bottom: 24px;
+}
+
+.assignee-avatars {
+	display: flex;
+	align-items: center;
+	gap: -8px;
+	margin-top: 8px;
+}
+
+.assignee-avatar {
+	width: 32px;
+	height: 32px;
+	border: 2px solid #ffffff;
+	margin-left: -8px;
+	z-index: 1;
+	position: relative;
+}
+
+.assignee-avatar:first-child {
+	margin-left: 0;
+}
+
+.more-assignees {
+	margin-left: 8px;
+	font-size: 12px;
+	height: 24px;
+}
+
+.add-assignee-btn {
+	margin-left: 8px;
+	--padding-start: 8px;
+	--padding-end: 8px;
+}
+
+/* Form Sections */
+.due-date-section,
+.board-section,
+.column-section,
+.label-section,
+.priority-section {
+	margin-bottom: 20px;
+}
+
+.due-date-input,
+.board-select,
+.column-select,
+.label-select,
+.priority-select {
+	margin-top: 8px;
+	--padding-start: 12px;
+	--padding-end: 12px;
+	--background: #f8fafc;
+	--border-radius: 6px;
+	--border-width: 1px;
+	--border-color: #e5e7eb;
+}
+
+.due-date-calendar {
+	margin-top: 8px;
+}
+
+/* Tags Section */
+.tags-section {
+	margin-bottom: 24px;
+}
+
+.tags-container {
+	margin-top: 8px;
+}
+
+.tags-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.add-tag {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.add-tag ion-input {
+	flex: 1;
+	--padding-start: 8px;
+	--padding-end: 8px;
+	--background: #ffffff;
+	--border-radius: 6px;
+	--border-width: 1px;
+	--border-color: #e5e7eb;
+}
+
+/* Description Section */
+.description-section,
+.description-section-right {
+	margin-bottom: 24px;
+}
+
+.description-textarea {
+	margin-top: 8px;
+	--padding-start: 12px;
+	--padding-end: 12px;
+	--background: #f8fafc;
+	--border-radius: 6px;
+	--border-width: 1px;
+	--border-color: #e5e7eb;
+}
+
+/* Attachments Section */
+.attachments-section {
+	margin-bottom: 24px;
+}
+
+.attachment-dropzone {
+	width: 100%;
+	height: 120px;
+	border: 2px dashed #d1d5db;
+	border-radius: 8px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	background: #f9fafb;
+	margin-top: 8px;
+}
+
+.attachment-dropzone:hover {
+	border-color: #3b82f6;
+	background: #f0f9ff;
+}
+
+.attachment-dropzone ion-icon {
+	font-size: 24px;
+	color: #6b7280;
+}
+
+.attachment-dropzone span {
+	color: #6b7280;
+	font-size: 14px;
+	text-align: center;
+}
+
+.attachment-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+/* Checklist Section */
+.checklist-section {
+	margin-bottom: 24px;
+}
+
+.checklist-progress {
+	margin-top: 8px;
+	margin-bottom: 12px;
+}
+
+.progress-text {
+	font-size: 14px;
+	font-weight: 500;
+	color: #6b7280;
+	margin-bottom: 8px;
+	display: block;
+}
+
+.subtasks-list {
+	margin-bottom: 12px;
+}
+
+.subtask-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+	padding: 8px;
+	background: #f8fafc;
+	border-radius: 6px;
+}
+
+.subtask-input {
+	flex: 1;
+	--padding-start: 8px;
+	--padding-end: 8px;
+	--background: transparent;
+	--border: none;
+}
+
+.add-subtask {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.add-subtask ion-input {
+	flex: 1;
+	--padding-start: 8px;
+	--padding-end: 8px;
+	--background: #ffffff;
+	--border-radius: 6px;
+	--border-width: 1px;
+	--border-color: #e5e7eb;
+}
+
+/* Activity Section */
+.activity-section {
+	margin-bottom: 24px;
+}
+
+.activity-list {
+	margin-top: 8px;
+}
+
+.activity-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 24px;
+	color: #6b7280;
+	background: #f8fafc;
+	border-radius: 8px;
+}
+
+.activity-empty ion-icon {
+	font-size: 24px;
+}
+
+.activity-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px;
+	margin-bottom: 8px;
+	background: #f8fafc;
+	border-radius: 6px;
+}
+
+.activity-avatar {
+	width: 24px;
+	height: 24px;
+}
+
+.activity-content {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.activity-message {
+	font-size: 14px;
+	color: #1f2937;
+}
+
+.activity-time {
+	font-size: 12px;
+	color: #6b7280;
+}
+
+/* Action Buttons */
+.action-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
+	padding: 24px;
+	border-top: 1px solid #e5e7eb;
+	background: #ffffff;
+}
+
+.discard-btn {
+	--color: #6b7280;
+	--background: transparent;
+	--border-radius: 6px;
+	--padding-start: 16px;
+	--padding-end: 16px;
+}
+
+.save-btn {
+	--background: #3b82f6;
+	--color: #ffffff;
+	--border-radius: 6px;
+	--padding-start: 24px;
+	--padding-end: 24px;
+	font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+	.task-crud-modal {
+		--width: 95%;
+		--height: 95%;
+	}
+
+	.task-crud-grid {
+		padding: 16px;
+	}
+
+	.left-column,
+	.right-column {
+		padding: 0 8px;
+	}
+
+	.task-title-input {
+		font-size: 20px;
+	}
+
+	.cover-image-placeholder {
+		height: 150px;
+	}
+
+	.action-buttons {
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.discard-btn,
+	.save-btn {
+		width: 100%;
+	}
+}
+
+@media (max-width: 480px) {
+	.task-crud-modal {
+		--width: 100%;
+		--height: 100%;
+		--border-radius: 0;
+	}
+
+	.task-crud-grid {
+		padding: 12px;
+	}
+
+	.left-column,
+	.right-column {
+		padding: 0 4px;
+	}
+
+	.task-title-input {
+		font-size: 18px;
+	}
+
+	.cover-image-placeholder {
+		height: 120px;
+	}
+}
+
+/* Task Calendar Styles */
+.task-calendar-container {
+	width: 100%;
+}
+
+.calendar-trigger {
+	--background: #f8fafc;
+	--color: #1f2937;
+	--border-radius: 6px;
+	--border-width: 1px;
+	--border-color: #e5e7eb;
+	--padding-start: 12px;
+	--padding-end: 12px;
+	width: 100%;
+	justify-content: flex-start;
+	text-align: left;
+	font-size: 14px;
+}
+
+.calendar-popover {
+	--width: 380px;
+	--max-width: 90vw;
+	--min-width: 320px;
+	--offset-x: 0;
+	--offset-y: 0;
+	--side: center;
+	--alignment: center;
+}
+
+.calendar-card {
+	margin: 0;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	border-radius: 12px;
+	overflow: hidden;
+	position: relative;
+}
+
+/* Calendar positioning for CRUD form */
+.task-crud-modal .calendar-popover {
+	--width: 400px;
+	--max-width: 95vw;
+	--min-width: 350px;
+	--offset-x: 0;
+	--offset-y: 0;
+	--side: center;
+	--alignment: center;
+	position: fixed !important;
+	top: 50% !important;
+	left: 50% !important;
+	transform: translate(-50%, -50%) !important;
+	z-index: 10000;
+}
+
+/* Ensure calendar is centered in CRUD modal */
+.task-crud-modal .calendar-popover ion-popover {
+	--width: 400px;
+	--max-width: 95vw;
+	--min-width: 350px;
+	position: fixed !important;
+	top: 50% !important;
+	left: 50% !important;
+	transform: translate(-50%, -50%) !important;
+	z-index: 10000;
+}
+
+/* Calendar backdrop */
+.task-crud-modal .calendar-popover::part(backdrop) {
+	background: rgba(0, 0, 0, 0.3);
+	backdrop-filter: blur(2px);
+}
+
+/* Calendar content styling */
+.task-crud-modal .calendar-content {
+	--padding: 0;
+	background: #ffffff;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Calendar header improvements */
+.task-crud-modal .calendar-header {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: #ffffff;
+	padding: 20px;
+	border-radius: 12px 12px 0 0;
+}
+
+.task-crud-modal .calendar-header h3 {
+	color: #ffffff;
+	font-weight: 600;
+	margin: 0;
+}
+
+.task-crud-modal .clear-date-btn {
+	--color: #ffffff;
+	--background: rgba(255, 255, 255, 0.2);
+	--border-radius: 50%;
+	--padding-start: 8px;
+	--padding-end: 8px;
+}
+
+.task-crud-modal .clear-date-btn:hover {
+	--background: rgba(255, 255, 255, 0.3);
+}
+
+.calendar-content {
+	--padding: 0;
+}
+
+.calendar-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 16px 20px;
+	border-bottom: 1px solid #e5e7eb;
+	background: #f8fafc;
+}
+
+.calendar-header h3 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: #1f2937;
+}
+
+.clear-date-btn {
+	--color: #6b7280;
+	--padding-start: 8px;
+	--padding-end: 8px;
+}
+
+/* React Calendar Custom Styles */
+.react-calendar {
+	width: 100% !important;
+	border: none !important;
+	background: #ffffff !important;
+	font-family: inherit !important;
+}
+
+.react-calendar__navigation {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px 20px;
+	background: #ffffff;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.react-calendar__navigation button {
+	background: transparent;
+	border: none;
+	color: #1f2937;
+	font-size: 16px;
+	font-weight: 600;
+	padding: 8px 12px;
+	border-radius: 6px;
+	transition: all 0.2s ease;
+}
+
+.react-calendar__navigation button:hover {
+	background: #f3f4f6;
+}
+
+.react-calendar__navigation button:disabled {
+	color: #9ca3af;
+}
+
+.react-calendar__month-view__weekdays {
+	background: #f8fafc;
+	padding: 8px 0;
+}
+
+.react-calendar__month-view__weekdays__weekday {
+	color: #6b7280;
+	font-size: 12px;
+	font-weight: 500;
+	text-align: center;
+	padding: 8px 0;
+}
+
+.react-calendar__month-view__days {
+	padding: 8px;
+}
+
+.react-calendar__tile {
+	background: transparent;
+	border: none;
+	color: #1f2937;
+	font-size: 14px;
+	padding: 8px;
+	border-radius: 6px;
+	transition: all 0.2s ease;
+	position: relative;
+}
+
+.react-calendar__tile:hover {
+	background: #f3f4f6;
+}
+
+.react-calendar__tile--active {
+	background: #3b82f6 !important;
+	color: #ffffff !important;
+}
+
+.react-calendar__tile--now {
+	background: #f0f9ff;
+	color: #3b82f6;
+	font-weight: 600;
+}
+
+.react-calendar__tile--now:hover {
+	background: #dbeafe;
+}
+
+.react-calendar__tile--hasActive {
+	background: #dbeafe;
+}
+
+.react-calendar__tile--range {
+	background: #e0f2fe;
+	color: #0369a1;
+}
+
+.react-calendar__tile--rangeStart,
+.react-calendar__tile--rangeEnd {
+	background: #3b82f6 !important;
+	color: #ffffff !important;
+}
+
+.react-calendar__tile:disabled {
+	color: #d1d5db;
+	background: transparent;
+}
+
+.react-calendar__tile:disabled:hover {
+	background: transparent;
+}
+
+/* Calendar tile custom styles */
+.calendar-tile {
+	position: relative;
+}
+
+.calendar-tile::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: transparent;
+	transition: all 0.2s ease;
+}
+
+.react-calendar__tile:hover .calendar-tile::before {
+	background: #f3f4f6;
+}
+
+.react-calendar__tile--active .calendar-tile::before {
+	background: #3b82f6;
+}
+
+.react-calendar__tile--now .calendar-tile::before {
+	background: #dbeafe;
+}
+
+/* Responsive Calendar */
+@media (max-width: 768px) {
+	.task-crud-modal .calendar-popover {
+		--width: 90vw;
+		--max-width: 90vw;
+		--min-width: 300px;
+	}
+}
+
+@media (max-width: 480px) {
+	.calendar-popover {
+		--width: 95vw;
+	}
+
+	.task-crud-modal .calendar-popover {
+		--width: 95vw;
+		--max-width: 95vw;
+		--min-width: 280px;
+	}
+
+	.react-calendar__tile {
+		padding: 6px;
+		font-size: 12px;
+	}
+
+	.calendar-tile::before {
+		width: 28px;
+		height: 28px;
+	}
+}
+
+/* Calendar Animation */
+.react-calendar {
+	animation: slideIn 0.3s ease-out;
+}
+
+.task-crud-modal .calendar-popover {
+	animation: calendarFadeIn 0.3s ease-out;
+}
+
+.task-crud-modal .calendar-popover::part(backdrop) {
+	animation: backdropFadeIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes calendarFadeIn {
+	from {
+		opacity: 0;
+		transform: translate(-50%, -50%) scale(0.9);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, -50%) scale(1);
+	}
+}
+
+@keyframes backdropFadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
 }
 
 /* Smooth transitions */

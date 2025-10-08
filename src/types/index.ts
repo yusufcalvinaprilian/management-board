@@ -9,6 +9,7 @@ export interface Task {
 	createdAt: string;
 	updatedAt: string;
 	tags: string[];
+	order?: number;
 }
 
 export type TaskStatus = "todo" | "in-progress" | "review" | "done";
@@ -16,7 +17,7 @@ export type TaskStatus = "todo" | "in-progress" | "review" | "done";
 export type TaskPriority = "low" | "medium" | "high" | "urgent";
 
 export interface TaskColumn {
-	id: TaskStatus;
+	id: string;
 	title: string;
 	tasks: Task[];
 }
@@ -38,8 +39,12 @@ export interface TaskStore {
 	updateTask: (id: string, updates: Partial<Task>) => void;
 	deleteTask: (id: string) => void;
 	moveTask: (taskId: string, newStatus: TaskStatus) => void;
+	reorderTask: (taskId: string, sourceIndex: number, destinationIndex: number, columnId: string) => void;
 	setFilters: (filters: Partial<FilterOptions>) => void;
 	clearFilters: () => void;
 	getFilteredTasks: () => Task[];
 	getTasksByStatus: (status: TaskStatus) => Task[];
+	setTasks: (tasks: Task[]) => void;
+	setColumns: (columns: TaskColumn[]) => void;
+	addColumn: (column: Omit<TaskColumn, "id" | "tasks">) => void;
 }
