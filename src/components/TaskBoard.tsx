@@ -13,7 +13,13 @@ import { useTaskStore } from "../store/taskStore";
 
 // Sortable Task Item Component
 const SortableTaskItem: React.FC<{ task: Task; onEdit: (task: Task) => void; onDelete: (taskId: string) => void }> = ({ task, onEdit, onDelete }) => {
-	const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: task.id });
+	const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ 
+		id: task.id,
+		data: {
+			type: 'task',
+			task,
+		}
+	});
 
 	const style = {
 		transform: CSS.Transform.toString(transform),
@@ -56,24 +62,41 @@ const TaskBoard: React.FC = () => {
 		const activeId = active.id as string;
 		const overId = over.id as string;
 
-		// Find source and destination columns
-		const sourceColumn = columns.find(col => col.id === active.data.current?.status);
-		const destinationColumn = columns.find(col => col.id === over.data.current?.status || overId);
+		// Get the task being dragged
+		const activeTask = columns.flatMap(col => getColumnTasks(col.id)).find(task => task.id === activeId);
+		if (!activeTask) return;
 
-		if (!sourceColumn || !destinationColumn) return;
+		// Find source column
+		const sourceColumn = columns.find(col => col.id === activeTask.status);
+		if (!sourceColumn) return;
 
-		// If moving within the same column (reordering)
-		if (sourceColumn.id === destinationColumn.id) {
-			const tasks = getColumnTasks(sourceColumn.id);
-			const oldIndex = tasks.findIndex(task => task.id === activeId);
-			const newIndex = tasks.findIndex(task => task.id === overId);
-			
-			if (oldIndex !== newIndex) {
-				reorderTask(activeId, oldIndex, newIndex, sourceColumn.id);
+		// Check if dropping on another task
+		const overTask = columns.flatMap(col => getColumnTasks(col.id)).find(task => task.id === overId);
+		
+		if (overTask) {
+			// Dropping on another task
+			const destinationColumn = columns.find(col => col.id === overTask.status);
+			if (!destinationColumn) return;
+
+			// If moving within the same column (reordering)
+			if (sourceColumn.id === destinationColumn.id) {
+				const tasks = getColumnTasks(sourceColumn.id);
+				const oldIndex = tasks.findIndex((task) => task.id === activeId);
+				const newIndex = tasks.findIndex((task) => task.id === overId);
+
+				if (oldIndex !== newIndex) {
+					reorderTask(activeId, oldIndex, newIndex, sourceColumn.id);
+				}
+			} else {
+				// Moving between columns
+				moveTask(activeId, destinationColumn.id as TaskStatus);
 			}
 		} else {
-			// Moving between columns
-			moveTask(activeId, destinationColumn.id as TaskStatus);
+			// Dropping on empty space - try to find column by overId
+			const destinationColumn = columns.find(col => col.id === overId);
+			if (destinationColumn && sourceColumn.id !== destinationColumn.id) {
+				moveTask(activeId, destinationColumn.id as TaskStatus);
+			}
 		}
 	};
 
@@ -118,12 +141,7 @@ const TaskBoard: React.FC = () => {
 
 	return (
 		<div className="modern-kanban-board">
-			<DndContext
-				sensors={sensors}
-				collisionDetection={closestCenter}
-				onDragStart={handleDragStart}
-				onDragEnd={handleDragEnd}
-			>
+			<DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
 				<div className="kanban-container">
 					{columns.map((column, columnIndex) => {
 						const columnTasks = getColumnTasks(column.id);
@@ -155,15 +173,10 @@ const TaskBoard: React.FC = () => {
 
 								{/* Task List */}
 								<div className="task-list-container">
-									<SortableContext items={columnTasks.map(task => task.id)} strategy={verticalListSortingStrategy}>
-										<div className="task-list">
+									<SortableContext items={columnTasks.map((task) => task.id)} strategy={verticalListSortingStrategy}>
+										<div className="task-list" data-column-id={column.id}>
 											{columnTasks.map((task) => (
-												<SortableTaskItem
-													key={task.id}
-													task={task}
-													onEdit={handleEditTask}
-													onDelete={handleDeleteTask}
-												/>
+												<SortableTaskItem key={task.id} task={task} onEdit={handleEditTask} onDelete={handleDeleteTask} />
 											))}
 
 											{columnTasks.length === 0 && (
@@ -187,11 +200,7 @@ const TaskBoard: React.FC = () => {
 				<DragOverlay>
 					{activeId ? (
 						<div className="task-item dragging">
-							<TaskCard 
-								task={columns.flatMap(col => getColumnTasks(col.id)).find(task => task.id === activeId)!} 
-								onEdit={handleEditTask} 
-								onDelete={handleDeleteTask} 
-							/>
+							<TaskCard task={columns.flatMap((col) => getColumnTasks(col.id)).find((task) => task.id === activeId)!} onEdit={handleEditTask} onDelete={handleDeleteTask} />
 						</div>
 					) : null}
 				</DragOverlay>
